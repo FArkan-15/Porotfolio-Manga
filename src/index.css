@@ -88,7 +88,7 @@ body {
 
 /* Enlarge the TrueFocus name in the hero (its base size is 3rem). */
 .hero-focus .focus-word {
-  font-size: clamp(3rem, 8vw, 5.75rem);
+  font-size: clamp(3.5rem, 10vw, 6.5rem);
   letter-spacing: -0.02em;
   color: #f1f5f9;
 }

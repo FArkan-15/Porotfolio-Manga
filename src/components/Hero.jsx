@@ -17,13 +17,13 @@ export default function Hero({ onNavigate }) {
           fov={20}
           frontImage={portrait}
           imageFit="cover"
-          anchorX={3.5}
+          anchorX={3.2}
         />
       </div>
 
       {/* Text overlay. pointer-events-none lets drags pass through to the
           canvas; interactive controls re-enable pointer events. */}
-      <div className="pointer-events-none relative z-10 flex min-h-full w-full flex-col justify-end px-6 pb-12 pt-24 md:w-3/5 md:justify-center md:pb-0 md:pl-16 md:pt-0 lg:pl-24">
+      <div className="pointer-events-none relative z-10 flex min-h-full w-full flex-col justify-end px-6 pb-12 pt-24 md:w-1/2 md:justify-center md:pb-0 md:pl-16 md:pt-0 lg:w-[45%] lg:pl-24">
         <div className="flex flex-col items-center text-center md:items-start md:text-left">
           <p className="font-mono text-sm text-slate-400 sm:text-base">hi, i'm</p>
 
@@ -39,7 +39,7 @@ export default function Hero({ onNavigate }) {
             />
           </div>
 
-          <p className="mt-5 max-w-md text-sm text-slate-300 sm:text-base">{about.role}</p>
+          <p className="mt-5 max-w-md text-sm text-slate-300 sm:text-base md:text-base lg:text-lg">{about.role}</p>
 
           <div className="pointer-events-auto mt-8 flex flex-wrap items-center justify-center gap-3 md:justify-start">
             <button

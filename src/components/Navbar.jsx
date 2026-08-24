@@ -68,7 +68,7 @@ export default function Navbar({ sections, active, onSelect }) {
         </div>
 
         {open && (
-          <div className="glass fixed inset-x-3 top-20 z-50 flex flex-col gap-1 rounded-2xl p-3">
+          <div className="fixed inset-x-3 top-20 z-50 flex flex-col gap-1 rounded-2xl bg-black/95 p-3 backdrop-blur-xl ring-1 ring-white/20 shadow-2xl">
             {sections.map((section) => (
               <button
                 key={section.id}
