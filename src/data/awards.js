@@ -10,6 +10,12 @@ export const awards = [
       'challenges including web exploitation and cryptography in a team.',
   },
   {
+    title: 'Nominee – AMICTA AMIKOM 2025 (UI/UX Design)',
+    context:
+      'Senior High School Level · July 2025. Selected as a nominee in the AMICTA 2025 UI/UX Design ' +
+      'Competition held by Universitas Amikom Yogyakarta.',
+  },
+  {
     title: 'Bronze Medal – Informatics Olympiad (OLIMFEST 2025)',
     context:
       'National Level · January 2026. Awarded Bronze Medal in the Informatics Olympiad ' +
@@ -33,12 +39,6 @@ export const awards = [
     context:
       'Regional Level · August 2025. Awarded Bronze Medal in Mathematics at the Yogyakarta Science ' +
       'Olympiad 2025, organized by DIGNITI.',
-  },
-  {
-    title: 'Nominee – AMICTA AMIKOM 2025 (UI/UX Design)',
-    context:
-      'Senior High School Level · July 2025. Selected as a nominee in the AMICTA 2025 UI/UX Design ' +
-      'Competition held by Universitas Amikom Yogyakarta.',
   },
 ]
 

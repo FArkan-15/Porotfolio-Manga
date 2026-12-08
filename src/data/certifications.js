@@ -3,6 +3,11 @@
 
 export const certifications = [
   {
+    title: 'MikroTik Certified Network Associate (MTCNA)',
+    organization: 'MikroTik',
+    year: '2026',
+  },
+  {
     title: 'AI Training – Collective Partner Batch 2',
     organization: 'Generation Girls',
     year: '2025',
@@ -26,11 +31,6 @@ export const certifications = [
     title: 'RevoU Coding Camp – Intro to Software Engineering',
     organization: 'RevoU',
     year: '2025',
-  },
-  {
-    title: 'UPY Mathematics Competition (National Level)',
-    organization: 'UPY',
-    year: '2026',
   },
 ]
 

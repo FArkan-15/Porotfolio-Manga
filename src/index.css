@@ -1,120 +1,145 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
-/* ------------------------------------------------------------------ */
-/* Dark theme baseline — the animated Beams canvas provides the black  */
-/* background, so content sits on top in light text with glass cards.  */
-/* ------------------------------------------------------------------ */
 :root {
-  --accent: #94a3b8;
-  --accent-2: #cbd5e1;
+  --bg-paper: #F6F3EA;
+  --bg-panel: #FFFDF8;
+  --bg-screentone: #EAE5D7;
+  --ink-primary: #111111;
+  --ink-secondary: #3D3A34;
+  --ink-muted: #6E6A60;
+  --accent-vermilion: #E63946;
+  --accent-amber: #FFD60A;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background-color: #000000;
-  color: #e2e8f0;
-  font-family:
-    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial,
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-::selection {
-  background-color: rgba(148, 163, 184, 0.3);
-  color: #ffffff;
-}
-
-@layer utilities {
-  /* Frosted glass surface on a dark background. */
-  .glass {
-    background-color: rgba(255, 255, 255, 0.06);
-    backdrop-filter: blur(14px) saturate(160%);
-    -webkit-backdrop-filter: blur(14px) saturate(160%);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-  }
-
-  .text-gradient {
-    background-image: linear-gradient(120deg, #f1f5f9, #cbd5e1 55%, #94a3b8);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100dvh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
 }
 
-/* Scroll-reveal (paired with the <Reveal> component) */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
-}
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+.font-manga-display {
+  font-family: 'Dela Gothic One', Impact, sans-serif;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .reveal {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
+.font-manga-mono {
+  font-family: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
-@keyframes float-slow {
-  0%,
+.font-manga-body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* Subtle manga halftone paper background — pure CSS, zero runtime cost */
+.manga-paper-bg {
+  background-color: var(--bg-paper);
+  background-image: radial-gradient(rgba(17, 17, 17, 0.06) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.manga-screentone-bg {
+  background-color: var(--bg-screentone);
+  background-image: radial-gradient(rgba(17, 17, 17, 0.09) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+.manga-panel {
+  background-color: var(--bg-panel);
+  border: 2.5px solid var(--ink-primary);
+  box-shadow: 5px 5px 0 var(--ink-primary);
+}
+
+.manga-panel-sm {
+  background-color: var(--bg-panel);
+  border: 2px solid var(--ink-primary);
+  box-shadow: 3px 3px 0 var(--ink-primary);
+}
+
+.manga-btn {
+  border: 2px solid var(--ink-primary);
+  box-shadow: 3px 3px 0 var(--ink-primary);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms ease;
+}
+
+.manga-btn:hover {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 4.5px 4.5px 0 var(--ink-primary);
+}
+
+.manga-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink-primary);
+}
+
+/* GPU-accelerated Manga Page Slide Animations */
+@keyframes mangaSlideFromRight {
+  0% {
+    opacity: 0;
+    transform: translate3d(56px, 0, 0) skewX(-1.5deg);
+    clip-path: inset(0 0 0 18%);
+  }
   100% {
-    transform: translateY(0);
+    opacity: 1;
+    transform: translate3d(0, 0, 0) skewX(0deg);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes mangaSlideFromLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(-56px, 0, 0) skewX(1.5deg);
+    clip-path: inset(0 18% 0 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) skewX(0deg);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes mangaWipeSlash {
+  0% {
+    transform: translate3d(100%, 0, 0) skewX(-12deg);
+    opacity: 0.95;
   }
   50% {
-    transform: translateY(-12px);
+    transform: translate3d(0%, 0, 0) skewX(-12deg);
+    opacity: 0.95;
   }
-}
-.animate-float-slow {
-  animation: float-slow 6s ease-in-out infinite;
-}
-
-/* Enlarge the TrueFocus name in the hero (its base size is 3rem). */
-.hero-focus .focus-word {
-  font-size: clamp(3.5rem, 10vw, 6.5rem);
-  letter-spacing: -0.02em;
-  color: #f1f5f9;
-}
-
-/* Left-align the name so it never overflows/clips on the left edge. */
-.hero-focus .focus-container {
-  justify-content: flex-start;
-}
-
-/* Section entrance animation for SPA section switching. */
-@keyframes section-in {
-  from {
+  100% {
+    transform: translate3d(-115%, 0, 0) skewX(-12deg);
     opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
-.animate-section {
-  animation: section-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+.animate-manga-next {
+  animation: mangaSlideFromRight 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-manga-prev {
+  animation: mangaSlideFromLeft 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-manga-slash {
+  animation: mangaWipeSlash 420ms cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-section {
-    animation: none;
+  .animate-manga-next,
+  .animate-manga-prev,
+  .animate-manga-slash {
+    animation: none !important;
   }
 }
