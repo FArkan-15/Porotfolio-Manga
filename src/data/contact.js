@@ -1,7 +1,7 @@
 // Contact content and the pure `buildContactItems` helper.
 
 export const contact = {
-  email: 'arkanrasendriya@gmail.com',
+  email: 'faliharkan50@gmail.com',
   linkedin: 'https://www.linkedin.com/in/falih-arkan/',
   github: 'https://github.com/FArkan-15',
   location: 'Sleman, Yogyakarta, Indonesia',
